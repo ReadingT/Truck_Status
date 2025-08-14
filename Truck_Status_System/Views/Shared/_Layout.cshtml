@@ -1,0 +1,228 @@
+﻿@* @model Truck_Status_System.ViewModel.LoginViewModel *@
+
+<!DOCTYPE html>
+<style>
+    .Contect_Set_Right {
+        align-content: flex-end;
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+
+    .table td {
+        height: 3vh;
+    }
+</style>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Truck_Status_System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Truck_Status_System.styles.css" asp-append-version="true" />
+    <link href="~/css/main.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <div style="margin:0vw 1vw ;margin:0vw 2.5vw;background: #3bb4c1;">
+                    <img src="@Url.Content("~/images/_IconHome.png")" alt="Logo" style="object-fit:cover ;width: 5vw;height: 5vh; background-color: white;">
+                </div>
+                <a class="navbar-brand" asp-area="" asp-controller="TruckStatusSummary" asp-action="Progress">DBC-P (MILK RUN)</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between Contect_Set_Right">
+                    <ul class="navbar-nav flex-grow-1" style="width: 50vw;display: flex;justify-content: space-around;">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="TruckStatusSummary" asp-action="Progress">Truck Status</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Milk Run<br>Time Table</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Login">Summary All Trip</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Login">Export Data</a>
+                        </li>
+                        @* <li class="nav-item"> *@
+                        @*     <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Login">Log in</a> *@
+                        @* </li> *@
+                        <li>
+                            <button type="button" class="btn btn-primary"
+                                    id="loginBtn" data-bs-toggle="modal"
+                                    data-bs-target="#Modallogin">
+                                log in
+                            </button>
+                        </li>
+                        <li id="logoutBtn" style="display:none;">
+                            <a class="btn btn-secondary" asp-area="" asp-controller="Auth" asp-action="Logout">Log out</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal Login -->
+    @await Html.PartialAsync("_LoginModalPartial", new Truck_Status_System.ViewModel.LoginViewModel())
+
+    <!-- Modal Info -->
+    <div class="modal fade " id="ModalINFO" tabindex="-1"
+         aria-labelledby="infoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header" style="align-items: flex-start;">
+                    <div>
+                        <div class="alert alert-danger" role="alert">
+                            <h1>
+                                WARNING : MILK RUN DELIVERY DELAY
+                            </h1>
+                        </div>
+                        <h3>
+                            <span class="text-bg-secondary">Date:</span>
+                            @DateTime.Now.ToString("dd MMMM yyyy")
+                        </h3>
+                        <h3>
+                            <span class="text-bg-secondary">
+                                Time updated:
+                            </span> @DateTime.Now.ToString("h:mm tt")
+                        </h3>
+                    </div>
+                    <button type="button" class="btn-close"
+                            style="font-size: 4vh;"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 0 1vw;" id="deliverydelayinfo">
+                    @* <table class="table table-warning table-striped"> *@
+                    @*     <thead> *@
+                    @*         <tr> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> No. </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Route </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Supplier name </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Delivery round </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Reason of delay </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Estimate arrival time </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Actual arrival time </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Truck status </th> *@
+                    @*             <th scope="col" style="background: rgb(237, 125, 49);"> Updated by </th> *@
+                    @*         </tr> *@
+                    @*     </thead> *@
+                    @*     <tbody> *@
+                    @*         @if (ViewBag.DelayInfoList != null) *@
+                    @*         { *@
+                    @*             @foreach (var item in ViewBag.DelayInfoList) *@
+                    @*             { *@
+                    @*                 <tr> *@
+                    @*                     <td>@item.ROW_NUM</td> *@
+                    @*                     <td>@item.ROUTE_NAME</td> *@
+                    @*                     <td>@item.SUPPLIER_NAME</td> *@
+                    @*                     <td>@item.ROUND_DELIVERY</td> *@
+                    @*                     <td>@item.REASON</td> *@
+                    @*                     <td>@item.EST_TM</td> *@
+                    @*                     <td>@item.ACT_TM</td> *@
+                    @*                     <td>@item.STATUS</td> *@
+                    @*                     <td>@item.UP_BY</td> *@
+                    @*                 </tr> *@
+                    @*             } *@
+                    @*         } *@
+                    @*         else *@
+                    @*         { *@
+                    @*             <tr><td colspan="9">ไม่มีข้อมูล Delay</td></tr> *@
+                    @*         } *@
+                    @*     </tbody> *@
+                    @* </table> *@
+                </div>
+                <div class="modal-footer"
+                     style="justify-content: space-between;">
+                    <h5>
+                        <span class="text-bg-secondary">Remark:</span> Other information, please calling to Milk run team tel. 2110, 2403, 5304
+                    </h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - Truck Status System - Development By Genba-IT PLD Div.
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/main.js"></script>
+    <script>
+            $(document).ready(function() {
+            // ตรวจสอบสถานะล็อกอินเมื่อมีการโหลดหน้าเว็บครั้งแรก
+            function checkInitialLoginStatus() {
+
+                // ตรวจสอบว่าอยู่ในหน้า Home/Index หรือไม่
+        if (window.location.pathname === '/' || window.location.pathname.toLowerCase() === '/Home/Index') {
+            loadDeliveryDelayInfo();
+        }
+                //ตรวจสอบว่าผู้ใช้ Authenticated แล้วหรือไม่จากฝั่ง Server
+                var isAuthenticated = '@User.Identity.IsAuthenticated' === 'True';
+                if (isAuthenticated) {
+                    $("#loginBtn").hide();
+                    $("#logoutBtn").show();
+                } else {
+                    $("#loginBtn").show();
+                    $("#logoutBtn").hide();
+                }
+            }
+
+                // จัดการการ submit ฟอร์ม Login ใน Modal
+        $("#Modallogin form").on("submit", function(event) {
+            event.preventDefault();
+            var form = $(this);
+            $.ajax({
+                url: form.attr('action'),
+                type: form.attr('method'),
+                data: form.serialize(),
+                success: function(response) {
+                    if (response.success) {
+                        window.location.reload();
+                    } else {
+                        // แสดงข้อความผิดพลาดใน Modal
+                        $("#loginErrorMessage").text(response.message).show();
+                    }
+                },
+                error: function(error) {
+                    console.error("Error during login:", error);
+                    alert("An error occurred during login.");
+                }
+            });
+        });
+
+            checkInitialLoginStatus();
+        });
+
+            function loadDeliveryDelayInfo() {
+            $.ajax({
+                url: '/DeliveryDelay/GetOracleData',
+                type: 'GET',
+                success: function(data) {
+                    $('#ModalINFO .modal-body').html(data); //เลือก modal-body เพื่อใส่ข้อมูล
+                    $('#ModalINFO').modal('show');
+                },
+                error: function(error) {
+                    console.error('เกิดข้อผิดพลาดในการโหลดข้อมูล:', error);
+                    $('#ModalINFO .modal-body').html('<p>เกิดข้อผิดพลาดในการโหลดข้อมูล</p>');
+                    $('#ModalINFO').modal('show');
+                }
+            });
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

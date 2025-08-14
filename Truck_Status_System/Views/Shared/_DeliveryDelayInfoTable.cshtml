@@ -1,0 +1,40 @@
+﻿@model List<Truck_Status_System.Models.DeliveryDelayInfo>
+
+<table class="table table-warning table-striped">
+    <thead>
+        <tr style="vertical-align:middle;">
+            <th scope="col" style="background: rgb(237, 125, 49);"> No. </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Route </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Supplier name </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Delivery<br>round </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Reason<br>of delay </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Estimate<br>arrival<br>time </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Actual<br>arrival<br>time </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Truck<br>status </th>
+            <th scope="col" style="background: rgb(237, 125, 49);"> Updated by </th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ROW_NUM</td>
+                    <td>@item.ROUTE_NAME</td>
+                    <td>@item.SUPPLIER_NAME</td>
+                    <td>@item.ROUND_DELIVERY</td>
+                    <td>@item.REASON</td>
+                    <td>@item.EST_TM</td>
+                    <td>@item.ACT_TM</td>
+                    <td>@item.STATUS</td>
+                    <td>@item.UP_BY</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="9">ไม่มีข้อมูล Delay</td></tr>
+        }
+    </tbody>
+</table>

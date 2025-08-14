@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Truck_Status_System.Models.TruckStatusUserLog>
+
+<h1>จัดการข้อมูลผู้ใช้งาน</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.LogId)</th>
+            <th>@Html.DisplayNameFor(model => model.UserId)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.Timestamp)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.LogId)</td>
+                <td>@Html.DisplayFor(modelItem => item.UserId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.Timestamp)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.LogId">แก้ไข</a> |
+                    <a asp-action="Delete" asp-route-id="@item.LogId">ลบ</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

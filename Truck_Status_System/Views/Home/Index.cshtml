@@ -1,0 +1,222 @@
+﻿@* @model Truck_Status_System.Models.TruckStatusViewModel *@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Milk Run Status</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" 
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        .Head_Page {
+            color: white;
+            background-color: #002060;
+            border-color: #d3d6d8;
+            font-weight: bolder;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 2px solid ghostwhite;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .outer-border {
+            border: 3px solid blue;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="alert Head_Page" role="alert"
+         style="text-align: center;">
+        <h4 style="margin: 0;">
+            Milk run truck status on <span class="  text-bg-secondary" style="margin: 0 1rem; color : yellow;"> @DateTime.Now.ToString("dd MMMM yyyy") </span>, Last updated:
+            <span class="  text-bg-secondary" style="margin: 0 1rem; color : yellow;">
+                @DateTime.Now.ToString("h:mm tt")
+            </span>
+        </h4>
+    </div>
+    <div style="display: flex;margin: 0;width: 100%;height: 40vh;">
+        <div class="container" style="width: 70%;">
+            <div class="container" style="height: 33%;">
+                <h6>
+                    <span class="text-bg-secondary"
+                          style="width: 100%;text-align: start; background-color:#a6a6a6;">
+                        ▶️
+                        ข้อมูลแสดงสถานะการเข้าส่งงาน Day shift
+                    </span>
+                </h6>
+                <div class="row">
+                    <div class="col"
+                         style="background: gradient(white, #c3faec, white);">
+                        <h5>
+                            On process
+                        </h5>
+                        <h6 class="thaitxt">
+                            กำลังเข้าส่งงาน
+                        </h6>
+                        <h4 style="text-align: end;">1</h4>
+                    </div>
+                    <div class="col ">
+                        <h5>
+                            Finish
+                        </h5>
+                        <h6 class="thaitxt">
+                            ส่งงานเสร็จแล้ว
+                        </h6>
+                        <h4 style="text-align: end;">1</h4>
+                    </div>
+                    <div class="col ">
+                        <h5>
+                            Delay
+                        </h5>
+                        <h6 class="thaitxt">
+                            ส่งงานล่าช้า
+                        </h6>
+                        <h4 style="text-align: end;">1</h4>
+                    </div>
+                    <div class="col ">
+                        <h5>
+                            Total truck
+                        </h5>
+                        <h6 class="thaitxt">
+                            รถขนส่งทั้งหมด
+                        </h6>
+                        <h4 style="text-align: end;">1</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="container" style="height: 33%;"> 
+                 <h6> 
+                     <span class="  text-bg-secondary" 
+                           style="width: 100%;text-align: start; background-color:#a6a6a6;"> 
+                         ▶️ 
+                         ข้อมูลแสดงสถานะการเข้าส่งงาน Night shift 
+                     </span> 
+                 </h6> 
+                 <div class="row"> 
+                     <div class="col"> 
+                         <h5> 
+                             On process 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             กำลังเข้าส่งงาน 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                     <div class="col "> 
+                         <h5> 
+                             Finish 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             ส่งงานเสร็จแล้ว 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                     <div class="col "> 
+                         <h5> 
+                             Delay 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             ส่งงานล่าช้า 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                     <div class="col "> 
+                         <h5> 
+                             Total truck 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             รถขนส่งทั้งหมด 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                 </div> 
+             </div> 
+             <div class="container" style="height: 33%;"> 
+                 <h6> 
+                     <span class="  text-bg-secondary" 
+                           style="width: 100%;text-align: start; background-color:#a6a6a6;"> 
+                         ▶️ 
+                         ข้อมูลแสดงสถานะการเข้าส่งงานทั้งวัน All (day) 
+                     </span> 
+                 </h6> 
+                 <div class="row"> 
+                     <div class="col"> 
+                         <h5> 
+                             On process 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             กำลังเข้าส่งงาน 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                     <div class="col "> 
+                         <h5> 
+                             Finish 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             ส่งงานเสร็จแล้ว 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                     <div class="col "> 
+                         <h5> 
+                             Delay 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             ส่งงานล่าช้า 
+                         </h6> 
+                         <h4 style="text-align: end;">2</h4> 
+                     </div> 
+                     <div class="col "> 
+                         <h5> 
+                             Total truck 
+                         </h5> 
+                         <h6 class="thaitxt"> 
+                             รถขนส่งทั้งหมด 
+                         </h6> 
+                         <h4 style="text-align: end;">22</h4> 
+                     </div>
+                </div>
+            </div>
+        </div>
+        <div class="container" style="width: 30%;">
+            <h6>
+                <span class="   text-bg-secondary "
+                      style=" width: 100%;text-align: start; background-color:#a6a6a6;">
+                    ▶️
+                    ข้อมูลสรุปสถานะการส่งงานที่ CHT-RA
+                </span>
+            </h6>
+            <div class="container"
+                 style="border: black 2px solid;border-radius: 1vw; height: 36vh;">
+                <canvas id="Chartpie" style="margin: auto;"></canvas>
+            </div>
+        </div>
+    </div>
+    <div style="background-color: ghostwhite;height: 34vh;">
+        <canvas id="Chartline" height="80%"></canvas>
+    </div>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+             integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" 
+             crossorigin="anonymous"></script> 
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    <script src="~/js/chart.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script> 
+    <script src="~/js/chartjs-plugin-datalabels.js"></script>
+</body>
+</html>

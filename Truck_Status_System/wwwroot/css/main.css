@@ -1,0 +1,48 @@
+.col h4{
+    position: absolute;
+    margin-top: -10px;
+    margin-left: 90px;
+}
+.col h4::after{
+
+    content: "Truck";
+    position: absolute;
+    font-size: 16px;
+    margin-top: 20px;
+}
+.thaitxt{
+    font-size: 11px;
+}
+.row h5{
+    margin: 0;
+}
+.col{
+    color: white;
+}
+.col:nth-child(1){
+    height: 9vh;
+    background: linear-gradient(to left, rgb(159, 123, 16),  rgb(230, 195, 2));
+    margin:0 3px ;
+}
+.col:nth-child(2){
+    height: 9vh;
+    background: linear-gradient(to left,  darkgreen,rgb(120, 212, 120),rgb(109, 189, 109));
+    margin:0 3px ;
+}
+.col:nth-child(3){
+    height: 9vh;
+    background: linear-gradient(to left, darkred,rgb(241, 43, 43), red);
+    margin:0 3px ;
+}
+.col:nth-child(4){
+    height: 9vh;
+    background: linear-gradient(to left, purple, rgb(230, 15, 230));
+    margin:0 3px ;
+}
+th{
+    height: 7vh;
+    background: rgb(237, 125, 49);
+}
+td{
+    height: 7vh;
+}

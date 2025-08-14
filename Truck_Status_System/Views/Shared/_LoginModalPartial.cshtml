@@ -1,0 +1,44 @@
+﻿@model Truck_Status_System.ViewModel.LoginViewModel
+
+<!-- Modal login -->
+<div class="modal fade " id="Modallogin" tabindex="-1"
+     aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5"
+                    id="loginModalLabel">
+                    เข้าสู่ระบบ
+                </h1>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Auth" asp-action="Login" method="post">
+                <div class="modal-body">
+                    <div id="loginErrorMessage" class="text-danger" style="display:none;"></div>
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="Username"></label>
+                        <input asp-for="Username" class="form-control" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="form-group form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label class="form-check-label" asp-for="RememberMe">@Html.DisplayNameFor(m => m.RememberMe)</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+                    <button type="button" class="btn btn-success" onclick="window.location.href='@Url.Action("Register", "Auth")';">
+                        ลงทะเบียน
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

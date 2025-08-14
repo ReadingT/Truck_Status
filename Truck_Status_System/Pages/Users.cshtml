@@ -1,0 +1,36 @@
+﻿@page
+@model Truck_Status_System.Pages.UsersModel
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h1>รายชื่อผู้ใช้</h1>
+<ul id="userList">
+</ul>
+
+@section Scripts {
+    <script>
+        fetch('/api/UsersApi')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(users => {
+                const userList = document.getElementById('userList');
+                users.forEach(user => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `ID: ${user.LogId}, User No: ${user.USER_NO}, Email: ${user.EMAIL}`;
+                    userList.appendChild(listItem);
+                });
+            })
+            .catch(error => {
+                console.error('ไม่สามารถดึงข้อมูลผู้ใช้:', error);
+                const userList = document.getElementById('userList');
+                const errorItem = document.createElement('li');
+                errorItem.textContent = 'เกิดข้อผิดพลาดในการดึงข้อมูลผู้ใช้';
+                userList.appendChild(errorItem);
+            });
+    </script>
+}
